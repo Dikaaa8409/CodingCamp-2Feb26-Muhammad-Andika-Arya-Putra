@@ -1,0 +1,453 @@
+/* ================= CSS VARIABLES ================= */
+:root {
+    --primary-color: #667eea;
+    --primary-dark: #764ba2;
+    --success-color: #48bb78;
+    --success-dark: #38a169;
+    --danger-color: #ff6b6b;
+    --danger-light: #fa5252;
+    --warning-color: #f59f00;
+    --info-color: #4dabf7;
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    min-height: 100vh;
+    padding: 24px;
+    color: #333;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* ================= NOTIFICATION ================= */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 250px;
+    max-width: 320px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid transparent;
+}
+
+.notification.show {
+    opacity: 1;
+    visibility: visible;
+    animation: slideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.notification.success {
+    background: linear-gradient(135deg, var(--success-color), #37b067);
+    color: white;
+    border-left-color: #2f8659;
+}
+
+.notification.error {
+    background: linear-gradient(135deg, var(--danger-color), var(--danger-light));
+    color: white;
+    border-left-color: #d63031;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 880px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease-out;
+}
+
+/* ================= TITLE ================= */
+h1 {
+    text-align: center;
+    padding: 28px 20px 20px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= STATS ================= */
+.stats-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    margin: 0 20px 20px;
+    background: rgba(102, 126, 234, 0.08);
+    border-radius: 12px;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+}
+
+/* ================= THEME PICKER ================= */
+.theme-section {
+    padding: 14px 20px;
+    background: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+.theme-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.color-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    margin: 0;
+}
+
+.color-input-group input[type="color"] {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 2px;
+    transition: border-color 0.2s ease;
+}
+
+.color-input-group input[type="color"]:hover {
+    border-color: var(--primary-color);
+}
+
+.reset-theme-btn {
+    padding: 8px 14px;
+    background: #ffffff;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reset-theme-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* ================= PROGRESS ================= */
+.progress-bar {
+    width: 90%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    margin: 0 auto 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success-color), var(--success-dark));
+    transition: width 0.4s ease;
+}
+
+/* ================= FORM SECTION ================= */
+.form-section {
+    padding: 28px 20px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+}
+
+#todoForm {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    max-width: 720px;
+    width: 100%;
+}
+
+/* ================= FORM ELEMENT ================= */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input,
+select {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #dcdcdc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+
+.btn-add {
+    padding: 10px 22px;
+    background: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-add:hover {
+    background: var(--success-dark);
+    transform: translateY(-1px);
+}
+
+.btn-add:active {
+    transform: scale(0.96);
+}
+
+/* ================= FILTER ================= */
+.filter-section {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #f1f5f9;
+}
+
+/* ================= TODO LIST ================= */
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ================= TODO ITEM ================= */
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    animation: slideIn 0.35s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.todo-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.todo-item.completed {
+    background: #e8f5e9;
+    opacity: 0.8;
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-task {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.todo-item.completed .todo-task {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.todo-date {
+    font-size: 12px;
+    color: #777;
+}
+
+/* ================= STATUS ================= */
+.todo-status {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.todo-status.completed {
+    background: var(--success-color);
+    color: white;
+}
+
+.todo-status.pending {
+    background: var(--warning-color);
+    color: white;
+}
+
+/* ================= BUTTONS ================= */
+.todo-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.todo-actions button {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-actions button:hover {
+    transform: translateY(-1px);
+}
+
+.todo-actions button:active {
+    transform: scale(0.95);
+}
+
+.btn-edit {
+    background: var(--info-color);
+}
+
+.btn-complete {
+    background: var(--success-color);
+}
+
+.btn-delete {
+    background: var(--danger-color);
+}
+
+.btn-delete-all {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--danger-color), var(--danger-light));
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-delete-all:hover {
+    background: linear-gradient(135deg, var(--danger-light), #f03e3e);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.35);
+}
+
+.btn-delete-all:active {
+    transform: scale(0.96);
+}
+
+/* ================= EMPTY ================= */
+.empty-message {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+    .todo-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .todo-actions {
+        align-self: flex-end;
+    }
+}

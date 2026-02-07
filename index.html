@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div id="notification" class="notification"></div>
+    
+    <div class="container">
+        <h1>My Todo List</h1>
+        
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="stat-label">Total:</span>
+                <span class="stat-value" id="totalTasks">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Completed:</span>
+                <span class="stat-value" id="completedTasks">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Pending:</span>
+                <span class="stat-value" id="pendingTasks">0</span>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="form-section">
+            <form id="todoForm">
+                <div class="form-group">
+                    <label for="taskInput">Task:</label>
+                    <input type="text" id="taskInput" placeholder="Enter a task..." required>
+                </div>
+                <div class="form-group">
+                    <label for="dateInput">Date:</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+                <button type="submit" class="btn-add">Add Task</button>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <input type="text" id="searchInput" placeholder="Search tasks...">
+            
+            <label for="filterSelect">Filter:</label>
+            <select id="filterSelect">
+                <option value="all">All Tasks</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="overdue">Overdue</option>
+            </select>
+            
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect">
+                <option value="date-asc">Date (Oldest First)</option>
+                <option value="date-desc">Date (Newest First)</option>
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+            </select>
+            
+            <button id="deleteAllBtn" class="btn-delete-all">Delete All</button>
+        </div>
+
+        <div class="theme-section">
+            <span class="theme-label">🎨 Theme Colors:</span>
+            <div class="color-input-group">
+                <label for="primaryColor">Primary:</label>
+                <input type="color" id="primaryColor" value="#667eea">
+            </div>
+            <div class="color-input-group">
+                <label for="successColor">Success:</label>
+                <input type="color" id="successColor" value="#48bb78">
+            </div>
+            <div class="color-input-group">
+                <label for="dangerColor">Danger:</label>
+                <input type="color" id="dangerColor" value="#ff6b6b">
+            </div>
+            <button class="reset-theme-btn" id="resetThemeBtn">Reset Colors</button>
+        </div>
+
+        <div id="todoList" class="todo-list"></div>
+    </div>
+
+    <footer class="pt-8">
+        <p class="text-center text-gray-500">&copy; 2026 Andika Todo List App</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
